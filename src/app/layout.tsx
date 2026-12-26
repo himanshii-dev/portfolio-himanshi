@@ -31,11 +31,11 @@ const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('himanshi-portfolio-theme');
-    var valid = ['porcelain', 'midnight', 'sage', 'lavender', 'ocean'];
-    var theme = valid.indexOf(saved) !== -1 ? saved : 'porcelain';
+    var valid = ['ocean', 'sage'];
+    var theme = valid.indexOf(saved) !== -1 ? saved : 'ocean';
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'porcelain');
+    document.documentElement.setAttribute('data-theme', 'ocean');
   }
 })();
 `;
@@ -46,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="porcelain" suppressHydrationWarning>
+    <html lang="en" data-theme="ocean" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

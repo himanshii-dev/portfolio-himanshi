@@ -3,234 +3,25 @@
 @tailwind utilities;
 
 /* =====================================================================
-   HIMANSHI MEHRA — 5 CURATED EDITORIAL THEMES
-   Warm Porcelain (default — Reel 1 studio) · Midnight · Sage · Lavender · Ocean
+   HIMANSHI MEHRA — 2 CURATED EDITORIAL THEMES
+   Ocean (default) · Sage
    Adapts surfaces, typography ink, 3D character lighting, arch gradients,
-   physics skill orbs, and Razorpay workspace accent overlays.
+   physics skill orbs, and journey book cover foil accents.
    ===================================================================== */
 
 :root,
-[data-theme="porcelain"] {
+[data-theme="ocean"] {
   --font-space-grotesk: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-instrument-serif: "Instrument Serif", Georgia, serif;
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --font-ibm-plex-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --font-script: "Caveat", cursive;
 
-  --bg: #f3f7fc;
-  --bg-elevated: #e7f0fa;
-  --surface: #ffffff;
-  --surface-hover: #edf4fc;
-  --nav-bg: #f3f7fc;
-
-  --text: #122338;
-  --text-secondary: #334a66;
-  --text-muted: #566e8a;
-
-  --border: rgba(18, 35, 56, 0.12);
-  --border-strong: rgba(18, 35, 56, 0.24);
-
-  --accent: #1d5bbf;
-  --accent-bright: #2b6ed6;
-  --accent-soft: #e2eefb;
-  --accent-ink: #ffffff;
-  --accent-rgb: 29, 91, 191;
-
-  /* Reel 1 airy light-blue studio canvas */
-  --hero-studio-bg: #f4f8fd;
-  --hero-studio-edge: #e2eef9;
-  --hero-accent-text: #1d5bbf;
-  --hero-cta-bg: #122338;
-  --hero-cta-ink: #ffffff;
-
-  /* Reel 2 sky arch section */
-  --arch-band-top: #dceaf8;
-  --arch-band-bottom: #c3dbf3;
-  --arch-band-ink: #122338;
-  --arch-band-muted: #324c6b;
-  --arch-frame-bg: #1d5bbf;
-
-  /* Light blue editorial showcase sections (NO dark blocks!) */
-  --stage-bg: #e7f0fa;
-  --stage-surface: #ffffff;
-  --stage-dot: rgba(29, 91, 191, 0.16);
-  --stage-dot-active: #1d5bbf;
-  --stage-border: rgba(18, 35, 56, 0.13);
-  --stage-ink: #122338;
-  --stage-muted: #4b627d;
-  --stage-code-block: #1d5bbf;
-  --stage-code-glyph: #ffffff;
-  --arch-card-top: #1d5bbf;
-  --arch-card-bottom: #b9d6f4;
-  --orb-dome: #c6ddf4;
-
-  --status-live: #15803d;
-  --selection-bg: rgba(29, 91, 191, 0.18);
-  --selection-ink: #122338;
-  color-scheme: light;
-}
-
-[data-theme="midnight"] {
-  --bg: #0b0e16;
-  --bg-elevated: #111521;
-  --surface: #161b29;
-  --surface-hover: #1d2334;
-  --nav-bg: rgba(11, 14, 22, 0.84);
-
-  --text: #f3f6fc;
-  --text-secondary: #c0c8d8;
-  --text-muted: #8490a6;
-
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.22);
-
-  --accent: #3b82f6;
-  --accent-bright: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.15);
-  --accent-ink: #ffffff;
-  --accent-rgb: 59, 130, 246;
-
-  --hero-studio-bg: #101522;
-  --hero-studio-edge: #080b12;
-  --hero-accent-text: #7cb1ff;
-  --hero-cta-bg: #f3f6fc;
-  --hero-cta-ink: #0b0e16;
-
-  --arch-band-top: #152136;
-  --arch-band-bottom: #0d1626;
-  --arch-band-ink: #f1f5fc;
-  --arch-band-muted: #a6bbd6;
-  --arch-frame-bg: #1f5fb0;
-
-  --stage-bg: #05070b;
-  --stage-surface: #0b0f18;
-  --stage-dot: rgba(255, 255, 255, 0.11);
-  --stage-dot-active: rgba(59, 130, 246, 0.92);
-  --stage-border: rgba(255, 255, 255, 0.09);
-  --stage-ink: #f4f7fc;
-  --stage-muted: #909eb4;
-  --stage-code-block: #0044ff;
-  --stage-code-glyph: #e0edff;
-  --arch-card-top: #1e6fd9;
-  --arch-card-bottom: #8dbdf2;
-  --orb-dome: #1d324d;
-
-  --status-live: #22c55e;
-  --selection-bg: rgba(59, 130, 246, 0.35);
-  --selection-ink: #ffffff;
-  color-scheme: dark;
-}
-
-[data-theme="sage"] {
-  --bg: #eef2ec;
-  --bg-elevated: #e2e9df;
-  --surface: #f8fbf6;
-  --surface-hover: #ebf0e8;
-  --nav-bg: rgba(238, 242, 236, 0.86);
-
-  --text: #18251d;
-  --text-secondary: #394d40;
-  --text-muted: #5d7264;
-
-  --border: rgba(24, 37, 29, 0.11);
-  --border-strong: rgba(24, 37, 29, 0.24);
-
-  --accent: #2c6650;
-  --accent-bright: #3c8267;
-  --accent-soft: rgba(44, 102, 80, 0.11);
-  --accent-ink: #ffffff;
-  --accent-rgb: 44, 102, 80;
-
-  --hero-studio-bg: #e9efe7;
-  --hero-studio-edge: #d8e2d5;
-  --hero-accent-text: #4c745f;
-  --hero-cta-bg: #1d2e24;
-  --hero-cta-ink: #f4f8f3;
-
-  --arch-band-top: #d6e6d8;
-  --arch-band-bottom: #98bfa4;
-  --arch-band-ink: #12231a;
-  --arch-band-muted: #345242;
-  --arch-frame-bg: #2a6a52;
-
-  /* Light Sage editorial showcase sections */
-  --stage-bg: #e2ebe0;
-  --stage-surface: #ffffff;
-  --stage-dot: rgba(44, 102, 80, 0.16);
-  --stage-dot-active: #2c6650;
-  --stage-border: rgba(24, 37, 29, 0.13);
-  --stage-ink: #18251d;
-  --stage-muted: #466050;
-  --stage-code-block: #2c6650;
-  --stage-code-glyph: #ffffff;
-  --arch-card-top: #2c6650;
-  --arch-card-bottom: #c4dccb;
-  --orb-dome: #bdd8c5;
-
-  --status-live: #1e7a4c;
-  --selection-bg: rgba(44, 102, 80, 0.18);
-  --selection-ink: #18251d;
-  color-scheme: light;
-}
-
-[data-theme="lavender"] {
-  --bg: #f3f0f9;
-  --bg-elevated: #e8e2f4;
-  --surface: #fbfaff;
-  --surface-hover: #efeaf8;
-  --nav-bg: rgba(243, 240, 249, 0.86);
-
-  --text: #1f1930;
-  --text-secondary: #463c61;
-  --text-muted: #6f648d;
-
-  --border: rgba(31, 25, 48, 0.1);
-  --border-strong: rgba(31, 25, 48, 0.22);
-
-  --accent: #5e47ad;
-  --accent-bright: #755dc9;
-  --accent-soft: rgba(94, 71, 173, 0.1);
-  --accent-ink: #ffffff;
-  --accent-rgb: 94, 71, 173;
-
-  --hero-studio-bg: #f1edf8;
-  --hero-studio-edge: #e2daef;
-  --hero-accent-text: #725ca8;
-  --hero-cta-bg: #261e3d;
-  --hero-cta-ink: #f8f6fc;
-
-  --arch-band-top: #e2daf5;
-  --arch-band-bottom: #b6a6e0;
-  --arch-band-ink: #1e1633;
-  --arch-band-muted: #46396b;
-  --arch-frame-bg: #5840a8;
-
-  /* Light Lavender editorial showcase sections */
-  --stage-bg: #e9e2f5;
-  --stage-surface: #ffffff;
-  --stage-dot: rgba(94, 71, 173, 0.16);
-  --stage-dot-active: #5e47ad;
-  --stage-border: rgba(31, 25, 48, 0.12);
-  --stage-ink: #1f1930;
-  --stage-muted: #504570;
-  --stage-code-block: #5e47ad;
-  --stage-code-glyph: #ffffff;
-  --arch-card-top: #5e47ad;
-  --arch-card-bottom: #d5c9f0;
-  --orb-dome: #cfc1eb;
-
-  --status-live: #1f8252;
-  --selection-bg: rgba(94, 71, 173, 0.18);
-  --selection-ink: #1f1930;
-  color-scheme: light;
-}
-
-[data-theme="ocean"] {
   --bg: #eef4fa;
   --bg-elevated: #e0ebf5;
   --surface: #f8fbff;
   --surface-hover: #e7f0f8;
-  --nav-bg: rgba(238, 244, 250, 0.86);
+  --nav-bg: rgba(238, 244, 250, 0.9);
 
   --text: #0e2236;
   --text-secondary: #314b66;
@@ -271,14 +62,79 @@
   --arch-card-bottom: #b9d7f2;
   --orb-dome: #b5d4ee;
 
+  /* Journey Book Cover (Rich contrasting navy linen + champagne foil) */
+  --book-cover-a: #102a46;
+  --book-cover-b: #081829;
+  --book-foil: #e8c98e;
+  --book-spine: #06111e;
+
   --status-live: #167a50;
   --selection-bg: rgba(20, 86, 148, 0.18);
   --selection-ink: #0e2236;
   color-scheme: light;
 }
 
+[data-theme="sage"] {
+  --bg: #eef2ec;
+  --bg-elevated: #e2e9df;
+  --surface: #f8fbf6;
+  --surface-hover: #ebf0e8;
+  --nav-bg: rgba(238, 242, 236, 0.9);
+
+  --text: #18251d;
+  --text-secondary: #394d40;
+  --text-muted: #5d7264;
+
+  --border: rgba(24, 37, 29, 0.11);
+  --border-strong: rgba(24, 37, 29, 0.24);
+
+  --accent: #2c6650;
+  --accent-bright: #3c8267;
+  --accent-soft: rgba(44, 102, 80, 0.11);
+  --accent-ink: #ffffff;
+  --accent-rgb: 44, 102, 80;
+
+  --hero-studio-bg: #e9efe7;
+  --hero-studio-edge: #d8e2d5;
+  --hero-accent-text: #4c745f;
+  --hero-cta-bg: #1d2e24;
+  --hero-cta-ink: #f4f8f3;
+
+  --arch-band-top: #d6e6d8;
+  --arch-band-bottom: #98bfa4;
+  --arch-band-ink: #12231a;
+  --arch-band-muted: #345242;
+  --arch-frame-bg: #2a6a52;
+
+  /* Light Sage editorial showcase sections */
+  --stage-bg: #e2ebe0;
+  --stage-surface: #ffffff;
+  --stage-dot: rgba(44, 102, 80, 0.16);
+  --stage-dot-active: #2c6650;
+  --stage-border: rgba(24, 37, 29, 0.13);
+  --stage-ink: #18251d;
+  --stage-muted: #466050;
+  --stage-code-block: #2c6650;
+  --stage-code-glyph: #ffffff;
+  --arch-card-top: #2c6650;
+  --arch-card-bottom: #c4dccb;
+  --orb-dome: #bdd8c5;
+
+  /* Journey Book Cover (Deep botanical forest + warm gold foil) */
+  --book-cover-a: #1d3c2e;
+  --book-cover-b: #0f241b;
+  --book-foil: #e5d2a1;
+  --book-spine: #0a1812;
+
+  --status-live: #1e7a4c;
+  --selection-bg: rgba(44, 102, 80, 0.18);
+  --selection-ink: #18251d;
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   background-color: var(--bg);
   color: var(--text);
 }
@@ -286,10 +142,16 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Keynote-style presentation slide snap alignment */
+.deck-slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 ::selection {
@@ -343,10 +205,7 @@ html.theme-transition *::after {
   background-size: 7px 7px;
 }
 
-[data-theme="midnight"] .mono-icon-adapt {
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
-}
+/* Slide progress rail helper */
 
 :focus-visible {
   outline: 2px solid var(--accent-bright);

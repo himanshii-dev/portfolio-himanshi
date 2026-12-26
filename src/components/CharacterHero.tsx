@@ -1,22 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { AnimatedGirlCanvas, GazeMode } from "@/components/AnimatedGirlCanvas";
+import { AnimatedGirlCanvas } from "@/components/AnimatedGirlCanvas";
 import { PROFILE } from "@/data/portfolio";
-
-const GAZE_BUTTONS: { id: GazeMode; label: string }[] = [
-  { id: "left", label: "Left" },
-  { id: "center", label: "Center" },
-  { id: "right", label: "Right" },
-  { id: "follow", label: "Follow" },
-];
 
 export function CharacterHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const targetRef = useRef({ x: 0, y: 0, active: false });
-  const [gazeMode, setGazeMode] = useState<GazeMode>("follow");
 
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
@@ -127,34 +119,9 @@ export function CharacterHero() {
             </div>
           </motion.div>
 
-          {/* Center Signature 3D Animated Girl Tracking the Cursor */}
+          {/* Center Signature 3D Animated Girl Tracking the Cursor (Follow always on) */}
           <div className="relative order-1 flex h-[380px] flex-col items-center justify-end sm:h-[470px] lg:order-2 lg:col-span-5 lg:h-[620px]">
-            <AnimatedGirlCanvas gazeMode={gazeMode} targetRef={targetRef} />
-
-            {/* Iconic Reel 1 Gaze Toggle Pills (`Left` / `Center` / `Right` / `Follow`) */}
-            <div
-              className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-border-strong bg-surface p-1 shadow-sm"
-              role="group"
-              aria-label="Character gaze direction controls"
-            >
-              {GAZE_BUTTONS.map((btn) => {
-                const active = gazeMode === btn.id;
-                return (
-                  <button
-                    key={btn.id}
-                    type="button"
-                    onClick={() => setGazeMode(btn.id)}
-                    className={`rounded-full px-3 py-1 font-mono text-[10.5px] tracking-[0.04em] transition-all duration-200 ${
-                      active
-                        ? "bg-accent text-accent-ink shadow-sm"
-                        : "text-ink-secondary hover:bg-surface-hover hover:text-ink"
-                    }`}
-                  >
-                    {btn.label}
-                  </button>
-                );
-              })}
-            </div>
+            <AnimatedGirlCanvas gazeMode="follow" targetRef={targetRef} />
           </div>
 
           {/* Right Minimal Discipline Stack — Reel 1 Balance */}
@@ -169,7 +136,7 @@ export function CharacterHero() {
             </span>
             <div className="h-px w-16 bg-border-strong" />
             <a
-              href="#workspace"
+              href="#projects"
               className="font-sans text-[13px] text-ink-secondary transition-colors hover:text-accent"
             >
               Full-Stack &amp; Socket.IO

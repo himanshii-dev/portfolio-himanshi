@@ -1,9 +1,4 @@
-export type ThemeId =
-  | "porcelain"
-  | "midnight"
-  | "sage"
-  | "lavender"
-  | "ocean";
+export type ThemeId = "ocean" | "sage";
 
 export interface ThemeDefinition {
   id: ThemeId;
@@ -25,38 +20,21 @@ export interface ThemeDefinition {
 
 export const THEMES: ThemeDefinition[] = [
   {
-    id: "porcelain",
-    name: "Sky Blue",
-    description: "Pale sky blue, ivory & navy",
-    bgSwatch: "#E7F0FA",
-    accentSwatch: "#1D5BBF",
-    inkSwatch: "#122338",
+    id: "ocean",
+    name: "Ocean",
+    description: "Pale blue & deep navy",
+    bgSwatch: "#EEF4FA",
+    accentSwatch: "#145694",
+    inkSwatch: "#0E2236",
     isDark: false,
-    stageBg: "#E7F0FA",
-    stageAccent: "#1D5BBF",
-    stageGlyph: "#FFFFFF",
-    stageDot: "rgba(29,91,191,0.16)",
-    headphoneTint: "#f2c6cf",
-    rimLight: "#cfe0ff",
-    studioBgHex: "#eef4fb",
-    screenGlow: "#dceaff",
-  },
-  {
-    id: "midnight",
-    name: "Midnight",
-    description: "Deep charcoal & electric blue",
-    bgSwatch: "#0B0E16",
-    accentSwatch: "#3B82F6",
-    inkSwatch: "#F3F6FC",
-    isDark: true,
-    stageBg: "#05070B",
-    stageAccent: "#0044FF",
-    stageGlyph: "#E0EDFF",
-    stageDot: "rgba(255,255,255,0.12)",
-    headphoneTint: "#d5c6e8",
-    rimLight: "#60a5fa",
-    studioBgHex: "#101522",
-    screenGlow: "#7ab3ff",
+    stageBg: "#050D17",
+    stageAccent: "#0052CC",
+    stageGlyph: "#D8ECFF",
+    stageDot: "rgba(200,224,248,0.13)",
+    headphoneTint: "#e6cbd6",
+    rimLight: "#98ccf8",
+    studioBgHex: "#eaf2f9",
+    screenGlow: "#cfe6fc",
   },
   {
     id: "sage",
@@ -75,43 +53,9 @@ export const THEMES: ThemeDefinition[] = [
     studioBgHex: "#e9efe7",
     screenGlow: "#d5f0e2",
   },
-  {
-    id: "lavender",
-    name: "Lavender",
-    description: "Soft lavender & subtle purple",
-    bgSwatch: "#F3F0F9",
-    accentSwatch: "#5E47AD",
-    inkSwatch: "#1F1930",
-    isDark: false,
-    stageBg: "#0A0714",
-    stageAccent: "#4E34B5",
-    stageGlyph: "#ECE6FF",
-    stageDot: "rgba(226,218,248,0.13)",
-    headphoneTint: "#e9c5e0",
-    rimLight: "#cfc2ff",
-    studioBgHex: "#f1edf8",
-    screenGlow: "#e7dcff",
-  },
-  {
-    id: "ocean",
-    name: "Ocean",
-    description: "Pale blue & deep navy",
-    bgSwatch: "#EEF4FA",
-    accentSwatch: "#145694",
-    inkSwatch: "#0E2236",
-    isDark: false,
-    stageBg: "#050D17",
-    stageAccent: "#0052CC",
-    stageGlyph: "#D8ECFF",
-    stageDot: "rgba(200,224,248,0.13)",
-    headphoneTint: "#e6cbd6",
-    rimLight: "#98ccf8",
-    studioBgHex: "#eaf2f9",
-    screenGlow: "#cfe6fc",
-  },
 ];
 
-export const DEFAULT_THEME: ThemeId = "porcelain";
+export const DEFAULT_THEME: ThemeId = "ocean";
 
 export const PROFILE = {
   name: "Himanshi Mehra",
@@ -682,7 +626,6 @@ export const BEYOND_CODE = [
 
 export const NAV_ITEMS = [
   { id: "about", label: "About" },
-  { id: "workspace", label: "Workspace" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Journey" },
   { id: "dsa", label: "DSA" },

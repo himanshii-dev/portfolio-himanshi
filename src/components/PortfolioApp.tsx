@@ -8,7 +8,6 @@ import { Navbar } from "@/components/Navbar";
 import { CharacterHero } from "@/components/CharacterHero";
 import { EditorialAbout } from "@/components/EditorialAbout";
 import { ResultsArchHub } from "@/components/ResultsArchHub";
-import { RazorpayWorkspace } from "@/components/RazorpayWorkspace";
 import { SkillsOrbitSection } from "@/components/SkillsOrbitSection";
 import { SelectedWorkShowcase } from "@/components/SelectedWorkShowcase";
 import { ExperienceSection } from "@/components/ExperienceSection";
@@ -16,6 +15,23 @@ import { DsaSection } from "@/components/DsaSection";
 import { GithubSection } from "@/components/GithubSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import {
+  PresentationControls,
+  SlideSpec,
+  SlideTransition,
+} from "@/components/PresentationDeck";
+
+const SLIDES: SlideSpec[] = [
+  { id: "home", label: "Intro" },
+  { id: "about", label: "About" },
+  { id: "results-hub", label: "Highlights" },
+  { id: "skills-orbit", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Journey Book" },
+  { id: "dsa", label: "DSA" },
+  { id: "github", label: "Timeline" },
+  { id: "contact", label: "Contact" },
+];
 
 export function PortfolioApp() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -56,36 +72,54 @@ export function PortfolioApp() {
         ref={containerRef}
         className="relative min-h-screen bg-bg text-ink"
       >
+        <PresentationControls slides={SLIDES} />
         <Navbar />
         <main>
-          {/* Reel 1 Signature: Animated 3D Girl Tracking Cursor */}
-          <CharacterHero />
+          {/* Slide 1: Animated 3D Girl Tracking Cursor (Follow always on) */}
+          <div className="deck-slide">
+            <CharacterHero />
+          </div>
 
-          {/* Reel 2 Signature: Sky-Blue Arch-Framed Editorial About */}
-          <EditorialAbout />
+          {/* Slide 2: Arch-Framed Editorial About */}
+          <SlideTransition>
+            <EditorialAbout />
+          </SlideTransition>
 
-          {/* Reel 2 Signature: Dark "Code that earns real results" Arch Door + 4 Stats */}
-          <ResultsArchHub />
+          {/* Slide 3: "Code that earns real results" Arch Door + 4 Stats */}
+          <SlideTransition>
+            <div id="results-hub" className="scroll-mt-16">
+              <ResultsArchHub />
+            </div>
+          </SlideTransition>
 
-          {/* Razorpay AI Builders Signature: Dark Dot-Matrix Interactive Workspace */}
-          <RazorpayWorkspace />
+          {/* Slide 4: Interactive Physics Draggable Skill Orbs */}
+          <SlideTransition>
+            <div id="skills-orbit" className="scroll-mt-16">
+              <SkillsOrbitSection />
+            </div>
+          </SlideTransition>
 
-          {/* Reel 2 Signature: Interactive Physics Draggable Skill Orbs */}
-          <SkillsOrbitSection />
+          {/* Slide 5: 3D Perspective Screening Carousel + Split Core Projects */}
+          <SlideTransition>
+            <SelectedWorkShowcase />
+          </SlideTransition>
 
-          {/* Reel 2 Signature: 3D Perspective Screening Carousel + Split Core Projects */}
-          <SelectedWorkShowcase />
+          {/* Slide 6: Interactive 3D Hardcover Journey Book */}
+          <SlideTransition>
+            <ExperienceSection />
+          </SlideTransition>
 
-          {/* Reel 2 Cinematic Screening Stage: Experience, Community & Recognition */}
-          <ExperienceSection />
+          {/* Slide 7: Algorithmic Rigor + Animated Count-Up Stats */}
+          <SlideTransition>
+            <DsaSection />
+          </SlideTransition>
 
-          {/* Dedicated Problem Solving & DSA Precision Showcase */}
-          <DsaSection />
+          {/* Slide 8: Engineering Progression Timeline (count-only projects) */}
+          <SlideTransition>
+            <GithubSection />
+          </SlideTransition>
 
-          {/* Verified Live GitHub Showcase (himanshii-dev) */}
-          <GithubSection />
-
-          {/* Beyond Code & Contact */}
+          {/* Slide 9: Interactive Beyond the Codebase + Mini-Game + Contact */}
           <ContactSection />
         </main>
         <Footer />

@@ -167,10 +167,10 @@ export function ResultsArchHub() {
             </div>
 
             <a
-              href="#workspace"
+              href="#projects"
               className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/55 transition-colors hover:text-white"
             >
-              Scroll to open the door ↓
+              Scroll to explore ↓
             </a>
           </motion.div>
         </div>

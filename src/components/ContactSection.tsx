@@ -6,16 +6,73 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Coffee,
+  Compass,
   Copy,
   Download,
   Github,
   Linkedin,
   Mail,
+  Moon,
   Phone,
   RotateCcw,
   Send,
+  Sparkles,
+  Sun,
+  Users,
 } from "lucide-react";
-import { BEYOND_CODE, PROFILE } from "@/data/portfolio";
+import { AnimatePresence } from "framer-motion";
+import { PROFILE } from "@/data/portfolio";
+import { CodeArcGame } from "@/components/CodeArcGame";
+
+const RHYTHM_MODES = [
+  {
+    id: "dsa",
+    label: "Morning DSA",
+    time: "08:00 AM",
+    headline: "Sharp before the noise starts.",
+    detail:
+      "I like tackling one algorithmic puzzle early — turning a tangled brute-force thought into a clean invariant before opening any app code.",
+    vibe: "Graph theory · Whiteboards · Chai",
+    icon: Sun,
+  },
+  {
+    id: "build",
+    label: "Deep Build",
+    time: "02:00 PM",
+    headline: "Systems first, polish immediately after.",
+    detail:
+      "Afternoons go into API boundaries, sockets, and database state — followed by obsessively tightening spacing, micro-copy, and empty states.",
+    vibe: "TypeScript · Architecture · Zero fluff",
+    icon: Compass,
+  },
+  {
+    id: "teach",
+    label: "Community",
+    time: "05:30 PM",
+    headline: "If you can't explain it simply, dig deeper.",
+    detail:
+      "Inside Cybernauts at NIT Jalandhar, translating security concepts for 100+ peers taught me clarity matters more than clever jargon.",
+    vibe: "Workshops · Peer mentoring · Teamwork",
+    icon: Users,
+  },
+  {
+    id: "night",
+    label: "Late Polish",
+    time: "10:30 PM",
+    headline: "Small interactions make software memorable.",
+    detail:
+      "That's when I experiment with motion curves, playful easter eggs, and reading about AI systems that actually help real people.",
+    vibe: "Motion craft · Applied AI · Lo-fi",
+    icon: Moon,
+  },
+];
+
+const QUICK_FACTS = [
+  { label: "Currently Obsessed With", value: "Interactive UI & real-time state" },
+  { label: "Design Rule", value: "Calm clarity beats loud clutter" },
+  { label: "Debugging Fuel", value: "Hot chai + a blank sheet of paper" },
+];
 
 type AvatarPose = "right" | "blink" | "center";
 
@@ -32,6 +89,10 @@ export function ContactSection() {
   const [name, setName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [rhythmId, setRhythmId] = useState(RHYTHM_MODES[0].id);
+  const activeRhythm =
+    RHYTHM_MODES.find((m) => m.id === rhythmId) ?? RHYTHM_MODES[0];
+  const RhythmIcon = activeRhythm.icon;
 
   // Trigger writing choreography when scrolled into view (or on Replay)
   useEffect(() => {
@@ -113,44 +174,104 @@ export function ContactSection() {
 
   return (
     <>
-      {/* Clean Approach Strip */}
-      <section className="rule-top bg-bg py-16 sm:py-24">
+      {/* ================= REDESIGNED "BEYOND THE CODEBASE" (Interactive Modes + Playable Mini-Game) ================= */}
+      <section className="deck-slide rule-top scroll-mt-16 bg-bg py-20 sm:py-28">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-          <div className="mb-10">
-            <p className="eyebrow">&bull; Approach</p>
-            <h2 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] text-ink sm:text-3xl">
-              Beyond the{" "}
-              <span className="font-serif text-[1.15em] font-normal italic text-accent">
-                codebase.
-              </span>
-            </h2>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">&bull; Human Side &amp; Playground</p>
+              <h2 className="mt-2 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium tracking-[-0.025em] text-ink">
+                Beyond the{" "}
+                <span className="font-serif text-[1.12em] font-normal italic text-accent">
+                  codebase.
+                </span>
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-secondary">
+              <Sparkles className="h-3.5 w-3.5 text-accent" />
+              Interactive · Click or play
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
-            {BEYOND_CODE.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="py-7 md:px-7 md:first:pl-0 md:last:pr-0"
-              >
-                <span className="font-mono text-[10.5px] text-accent">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-3 font-display text-lg font-medium text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-[14px] leading-[1.68] text-ink-muted">
-                  {item.detail}
-                </p>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Left: Interactive "Day in My Code" Rhythm Explorer + Quick Facts */}
+            <div className="flex flex-col justify-between gap-6 lg:col-span-6">
+              <div className="rounded-2xl border border-border-strong bg-surface p-6 shadow-sm sm:p-7">
+                <div className="flex flex-wrap gap-2">
+                  {RHYTHM_MODES.map((mode) => {
+                    const MIcon = mode.icon;
+                    const active = mode.id === rhythmId;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => setRhythmId(mode.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
+                          active
+                            ? "border-accent bg-accent text-accent-ink"
+                            : "border-border bg-bg text-ink-secondary hover:border-accent hover:text-accent"
+                        }`}
+                      >
+                        <MIcon className="h-3 w-3" />
+                        <span>{mode.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeRhythm.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="mt-6"
+                  >
+                    <div className="flex items-center justify-between border-b border-border pb-3">
+                      <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent">
+                        <RhythmIcon className="h-4 w-4" />
+                        {activeRhythm.label}
+                      </span>
+                      <span className="font-mono text-[10.5px] text-ink-muted">
+                        {activeRhythm.time}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-serif text-2xl leading-snug text-ink sm:text-[1.9rem]">
+                      {activeRhythm.headline}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-[1.7] text-ink-secondary">
+                      {activeRhythm.detail}
+                    </p>
+
+                    <div className="mt-5 inline-flex items-center gap-2 rounded-lg border border-border bg-bg-elevated px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-secondary">
+                      <Coffee className="h-3.5 w-3.5 text-accent" />
+                      <span>{activeRhythm.vibe}</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Crisp 3-row personality index */}
+              <div className="grid grid-cols-1 divide-y divide-border rounded-2xl border border-border bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {QUICK_FACTS.map((fact) => (
+                  <div key={fact.label} className="p-4 sm:p-5">
+                    <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-accent">
+                      {fact.label}
+                    </p>
+                    <p className="mt-1.5 text-[13px] font-medium leading-snug text-ink">
+                      {fact.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Playable <> Block Collector Mini-Game */}
+            <div className="lg:col-span-6">
+              <CodeArcGame />
+            </div>
           </div>
         </div>
       </section>
@@ -158,7 +279,7 @@ export function ContactSection() {
       {/* ================= SIGNATURE VIDEO-INSPIRED CONTACT ME PAGE ================= */}
       <section
         id="contact"
-        className="rule-top relative scroll-mt-16 overflow-hidden py-20 sm:py-28"
+        className="deck-slide rule-top relative scroll-mt-16 overflow-hidden py-20 sm:py-28"
         style={{ backgroundColor: "var(--stage-bg)" }}
       >
         {/* Subtle Sketchbook Line-Art Doodles (direct homage to video background!) */}

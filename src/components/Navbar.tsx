@@ -111,7 +111,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Compact Controls: 5-Theme Palette Switcher + Resume */}
+          {/* Right Compact Controls: 2-Theme Palette Switcher + Resume */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div ref={popoverRef} className="relative">
               <button
@@ -149,7 +149,7 @@ export function Navbar() {
                     className="absolute right-0 mt-2 w-60 rounded-xl border border-border-strong bg-surface p-1.5 shadow-2xl"
                   >
                     <p className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                      5 Curated Themes
+                      2 Curated Themes
                     </p>
                     {themes.map((t) => {
                       const isSelected = theme === t.id;

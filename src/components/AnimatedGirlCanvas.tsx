@@ -174,16 +174,10 @@ export function AnimatedGirlCanvas({
 
   const isDark = activeTheme.isDark;
 
-  // Compute theme-harmonizing tint overlay so the studio background blends organically across all 5 themes
+  // Compute theme-harmonizing tint overlay for Ocean and Sage themes
   const themeTint =
-    activeTheme.id === "porcelain"
-      ? "rgba(238, 240, 234, 0)"
-      : activeTheme.id === "midnight"
-      ? "rgba(18, 28, 52, 0.22)"
-      : activeTheme.id === "sage"
+    activeTheme.id === "sage"
       ? "rgba(210, 228, 212, 0.16)"
-      : activeTheme.id === "lavender"
-      ? "rgba(222, 212, 244, 0.18)"
       : "rgba(202, 226, 248, 0.16)";
 
   return (
